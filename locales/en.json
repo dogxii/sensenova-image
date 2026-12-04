@@ -1,0 +1,11 @@
+{
+  "plugin.name": "SenseNova Images",
+  "plugin.description": "Generate and edit images with SenseTime SenseNova in the asset canvas and model settings.",
+  "plugin.longDescription": "Brings SenseNova image models to the asset canvas: U1.6 Lite and U1 Pro handle text-to-image and reference-image editing, and U1 Fast is built for infographics. The app keeps your key; the plugin only calls token.sensenova.cn. Results are saved into the project right away, before temporary links expire.",
+  "config.apiKey.title": "SenseNova API key",
+  "config.apiKey.description": "Create one in the platform.sensenova.cn console for image generation and editing.",
+  "provider.sensenova": "SenseNova (plugin)",
+  "model.u16lite.description": "Text-to-image and editing, native 2K/4K output, up to 5 reference images.",
+  "model.u1pro.description": "High-quality text-to-image and editing with wider aspect ratios.",
+  "model.u1fast.description": "Infographic generation with fixed ratios. Reference images are not supported."
+}

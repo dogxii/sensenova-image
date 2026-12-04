@@ -1,0 +1,21 @@
+{
+  "name": "@leex852/sensenova-image",
+  "version": "0.1.2",
+  "description": "Generate and edit images with SenseTime SenseNova in the asset canvas and model settings.",
+  "keywords": [
+    "ohmygame-plugin"
+  ],
+  "files": [
+    ".ohmygame-plugin",
+    "assets",
+    "locales",
+    "media"
+  ],
+  "scripts": {
+    "check": "ohmygame-plugin check",
+    "pack": "ohmygame-plugin pack"
+  },
+  "devDependencies": {
+    "@ohmygame/plugin-cli": "^2.39.0"
+  }
+}
