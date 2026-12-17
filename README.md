@@ -1,30 +1,55 @@
 # SenseNova Images
 
-Generate and edit images with SenseTime SenseNova in the asset canvas and model settings.
+Generate and edit images with SenseTime SenseNova in [OhMyGame](https://github.com/WhiteTowerAI/ohmygame) (v3).
 
-An [OhMyGame](https://github.com/WhiteTowerAI/ohmygame) plugin, `leex852/sensenova-image`.
+## Models
 
-## Develop
+| Model ID | Name | Resolutions | Aspect ratios | Reference images |
+| --- | --- | --- | --- | --- |
+| `sensenova-image/sensenova-u1.6-lite` | SenseNova U1.6 Lite (default) | `2K`, `4K` | `1:1`, `3:2`, `2:3`, `4:3`, `3:4`, `4:5`, `5:4`, `16:9`, `9:16`, `21:9` | Up to 5 |
+| `sensenova-image/sensenova-u1-pro` | SenseNova U1 Pro | `2K`, `4K` | `1:1`, `3:2`, `2:3`, `4:3`, `3:4`, `16:9`, `9:16`, `21:9` | Up to 5 |
+| `sensenova-image/sensenova-u1-fast` | SenseNova U1 Fast | `2K` | `1:1`, `3:2`, `2:3`, `4:3`, `3:4`, `4:5`, `5:4`, `16:9`, `9:16`, `21:9` | Not supported |
 
-1. `npm install`
-2. In OhMyGame, open **Plugins › Add plugin › This computer**, choose this
-   folder and turn on **Develop**. The app reloads the plugin when a file
-   changes, with the files a release includes.
-3. `npm run check` checks the package the way OhMyGame does when it's added.
+## Install & Configure
 
-Translate `locales/zh-CN.json`; until then it repeats `locales/en.json`.
+```sh
+omg plugin add LeeX852/sensenova-image --yes
+omg plugin config sensenova-image apiKey <your-sensenova-api-key>
+```
 
-## Publish
+You can also install it from **Plugins › Discover** and enter your API key in **Settings › Providers** or the plugin's Settings drawer. Create an API key in the [SenseNova console](https://platform.sensenova.cn/docs). OhMyGame stores the key securely and injects it only on requests to `token.sensenova.cn`.
 
-OhMyGame's market lists plugins released on GitHub, in a public repository
-with the topic `ohmygame-plugin` owned by the user or organization whose
-name, lowercased, is the publisher `leex852`. For each release:
+## Usage
 
-1. Raise `version` in both `package.json` and
-   `.ohmygame-plugin/plugin.json`.
-2. Publish it from OhMyGame's Plugin Builder (**Publish to GitHub**), or push
-   the tag `v<version>`: in a folder exported from OhMyGame,
-   `.github/workflows/release.yml` packs the plugin and attaches it to the
-   tag's release as a `.zip`, making the release if there isn't one.
+Use SenseNova models from the Asset Canvas, Project Settings › Models, or the CLI:
 
-Add a license before publishing.
+```sh
+# List available image models
+omg models image
+
+# Generate a 2K image with the default model (sensenova-u1.6-lite)
+omg gen image "A cyberpunk city illustration at dusk" --model sensenova-image/sensenova-u1.6-lite --resolution 2K --aspect-ratio 16:9
+
+# Edit an existing project image using reference images
+omg gen image "Replace the background with snowy mountains while keeping the subject unchanged" \
+  --model sensenova-image/sensenova-u1.6-lite --images assets/hero.png
+
+# Generate a 2K infographic with U1 Fast
+omg gen image "Clean RPG character class comparison infographic" \
+  --model sensenova-image/sensenova-u1-fast --resolution 2K --aspect-ratio 3:4
+```
+
+## Develop & Publish
+
+```sh
+# Validate omg-plugin.json, entries, and schema examples
+omg plugin check .
+
+# Link this folder with live reload during development
+omg plugin dev . --yes
+
+# Publish a new version to GitHub (requires `omg github login`)
+omg plugin publish .
+```
+
+See [assets/NOTICE.md](assets/NOTICE.md) for icon attribution.

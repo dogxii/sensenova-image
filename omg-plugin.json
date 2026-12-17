@@ -1,0 +1,42 @@
+{
+  "name": "sensenova-image",
+  "displayName": {
+    "en": "SenseNova Images",
+    "zh-CN": "SenseNova 图像"
+  },
+  "version": "0.2.0",
+  "description": {
+    "en": "Generate and edit images with SenseTime SenseNova in the asset canvas and model settings.",
+    "zh-CN": "在资产画布和模型设置中使用商汤日日新 SenseNova 生成或编辑图片。"
+  },
+  "about": {
+    "en": "Brings SenseNova image models to OhMyGame: U1.6 Lite and U1 Pro handle text-to-image and reference-image editing (2K/4K, up to 5 reference images), and U1 Fast is built for 2K infographics. OhMyGame keeps your key and sends it only to token.sensenova.cn. Generated images are saved into the project right away, before temporary links expire.",
+    "zh-CN": "将商汤日日新 SenseNova 图片模型接入 OhMyGame：U1.6 Lite 和 U1 Pro 支持文生图与参考图编辑（2K/4K，最多 5 张参考图），U1 Fast 专用于 2K 信息图。密钥由 OhMyGame 保管，仅在请求 token.sensenova.cn 时发送。返回图片会立即保存到项目，避免临时链接过期。"
+  },
+  "homepage": "https://platform.sensenova.cn/docs",
+  "icon": "assets/icon.png",
+  "try": [
+    {
+      "en": "Generate a 2K cyberpunk city illustration with SenseNova.",
+      "zh-CN": "用 SenseNova 在资产画布生成一张 2K 的赛博朋克城市插画。"
+    },
+    {
+      "en": "Use SenseNova U1.6 Lite to replace this image's background with snow mountains while keeping the subject unchanged.",
+      "zh-CN": "用 SenseNova U1.6 Lite 把这张图的背景换成雪山，主体保持不变。"
+    }
+  ],
+  "secrets": {
+    "apiKey": {
+      "title": {
+        "en": "SenseNova API key",
+        "zh-CN": "SenseNova API 密钥"
+      },
+      "about": {
+        "en": "Create one in the platform.sensenova.cn console for image generation and editing.",
+        "zh-CN": "在 platform.sensenova.cn 控制台创建，用于图像生成和编辑。"
+      },
+      "hosts": ["token.sensenova.cn"]
+    }
+  },
+  "entries": "./entries.mjs"
+}
